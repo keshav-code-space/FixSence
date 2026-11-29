@@ -1,0 +1,436 @@
+{
+  "damage_types": [
+    {
+      "id": "burn_marks",
+      "name": "Burn Marks & Scorched PCB",
+      "icon": "🔥",
+      "severity": "high",
+      "description": "Darkened, charred, or blistered areas on a circuit board or component casing caused by excessive electrical current or thermal runaway.",
+      "common_causes": [
+        "Short circuit across power rails or solder bridges",
+        "Power surge or incorrect charger voltage/polarity",
+        "Failed MOSFET, voltage regulator, or shorted capacitor"
+      ],
+      "prevention_tip": "Always use an OEM or certified surge-protected power supply with the exact rated voltage and polarity.",
+      "cost_estimates": {
+        "low": {
+          "parts_min": 300,
+          "parts_max": 800,
+          "labour_min": 600,
+          "labour_max": 1200,
+          "diy_extra_min": 200,
+          "diy_extra_max": 400,
+          "diy_feasible": false,
+          "diy_note": "Not recommended for DIY — burned PCB traces require multimeter short checks and micro-soldering.",
+          "pro_note": "Technician isolates the shorted rail, cleans carbonized resin, and repairs damaged traces."
+        },
+        "medium": {
+          "parts_min": 800,
+          "parts_max": 2200,
+          "labour_min": 1200,
+          "labour_max": 2500,
+          "diy_extra_min": 300,
+          "diy_extra_max": 600,
+          "diy_feasible": false,
+          "diy_note": "Unsafe for DIY without hot-air rework tools and board schematics.",
+          "pro_note": "Includes board-level diagnosis, replacing burnt SMD parts, and load testing."
+        },
+        "high": {
+          "parts_min": 2500,
+          "parts_max": 8000,
+          "labour_min": 2000,
+          "labour_max": 4500,
+          "diy_extra_min": 500,
+          "diy_extra_max": 1000,
+          "diy_feasible": false,
+          "diy_note": "Do not attempt DIY — multi-layer PCB burns risk permanent board failure or electrical hazard.",
+          "pro_note": "Requires multi-layer trace reconstruction, power IC replacement, or full motherboard swap."
+        }
+      }
+    },
+    {
+      "id": "swollen_capacitors",
+      "name": "Swollen or Leaking Capacitors",
+      "icon": "🔋",
+      "severity": "high",
+      "description": "Electrolytic capacitors with domed, bulging, or split tops, sometimes leaking crusty brown or white electrolyte onto the board.",
+      "common_causes": [
+        "Normal age-related electrolyte drying and breakdown",
+        "Sustained high operating temperatures near VRMs or PSUs",
+        "Voltage ripple or unstable power delivery"
+      ],
+      "prevention_tip": "Keep internal airflow unobstructed and replace aging power supplies before voltage ripple damages motherboard components.",
+      "cost_estimates": {
+        "low": {
+          "parts_min": 150,
+          "parts_max": 400,
+          "labour_min": 400,
+          "labour_max": 800,
+          "diy_extra_min": 250,
+          "diy_extra_max": 500,
+          "diy_feasible": true,
+          "diy_note": "Feasible for DIY if through-hole capacitors are accessible and you have soldering experience.",
+          "pro_note": "Quick desolder/resolder of 1–2 bulging capacitors plus ripple inspection."
+        },
+        "medium": {
+          "parts_min": 400,
+          "parts_max": 1200,
+          "labour_min": 800,
+          "labour_max": 1600,
+          "diy_extra_min": 300,
+          "diy_extra_max": 600,
+          "diy_feasible": false,
+          "diy_note": "Risky for DIY on multi-layer motherboards or inside high-voltage PSUs.",
+          "pro_note": "Replaces matched low-ESR capacitor bank and cleans leaked electrolyte from PCB pads."
+        },
+        "high": {
+          "parts_min": 1800,
+          "parts_max": 5000,
+          "labour_min": 1500,
+          "labour_max": 3000,
+          "diy_extra_min": 400,
+          "diy_extra_max": 800,
+          "diy_feasible": false,
+          "diy_note": "Never open desktop PSUs for DIY capacitor work — large capacitors hold dangerous high voltage.",
+          "pro_note": "Covers full PSU replacement or extensive VRM/power-stage board overhaul."
+        }
+      }
+    },
+    {
+      "id": "swollen_battery",
+      "name": "Swollen Lithium Battery",
+      "icon": "💣",
+      "severity": "high",
+      "description": "Puffed, bloated, or deformed lithium-ion battery pouch that can push up trackpads, displays, or back covers and poses a fire hazard.",
+      "common_causes": [
+        "Cell degradation from high cycle counts or deep discharges",
+        "Prolonged exposure to high heat or charging under pillows/blankets",
+        "Overcharging from a faulty charging IC or non-compliant adapter"
+      ],
+      "prevention_tip": "Avoid leaving devices in hot environments or at 100% charge continuously, and stop using any device with a bulging battery immediately.",
+      "cost_estimates": {
+        "low": {
+          "parts_min": 1500,
+          "parts_max": 3000,
+          "labour_min": 300,
+          "labour_max": 600,
+          "diy_extra_min": 150,
+          "diy_extra_max": 300,
+          "diy_feasible": true,
+          "diy_note": "Possible for DIY on screw-mounted laptop batteries if drained first and handled without puncturing.",
+          "pro_note": "Includes safe removal, OEM/grade-A battery install, and responsible e-waste disposal."
+        },
+        "medium": {
+          "parts_min": 2200,
+          "parts_max": 4500,
+          "labour_min": 500,
+          "labour_max": 1200,
+          "diy_extra_min": 200,
+          "diy_extra_max": 450,
+          "diy_feasible": false,
+          "diy_note": "Adhesive-mounted batteries are risky to pry at home — puncturing a swollen cell can cause fire.",
+          "pro_note": "Technician uses heat/solvent release, installs new battery, and tests charging circuit."
+        },
+        "high": {
+          "parts_min": 3000,
+          "parts_max": 7000,
+          "labour_min": 800,
+          "labour_max": 1800,
+          "diy_extra_min": 300,
+          "diy_extra_max": 600,
+          "diy_feasible": false,
+          "diy_note": "Fire hazard — stop charging immediately and do not attempt DIY extraction.",
+          "pro_note": "Safe containment extraction plus replacement of battery and any warped trackpad/back cover."
+        }
+      }
+    },
+    {
+      "id": "corrosion",
+      "name": "Corrosion & Liquid Damage",
+      "icon": "💧",
+      "severity": "high",
+      "description": "Green, white, or rusty mineral deposits around IC pins, connectors, and copper traces indicating moisture intrusion and electrochemical oxidation.",
+      "common_causes": [
+        "Liquid spills (water, coffee, soda) entering keyboard or vents",
+        "High ambient humidity or condensation inside the chassis",
+        "Residual flux or moisture trapped under BGA chips"
+      ],
+      "prevention_tip": "Power off and disconnect the battery immediately after any spill, and clean affected areas with 99% isopropyl alcohol rather than waiting for it to dry.",
+      "cost_estimates": {
+        "low": {
+          "parts_min": 150,
+          "parts_max": 400,
+          "labour_min": 500,
+          "labour_max": 900,
+          "diy_extra_min": 200,
+          "diy_extra_max": 350,
+          "diy_feasible": true,
+          "diy_note": "Minor surface oxidation on accessible connectors can be cleaned gently with 99% IPA and a soft brush.",
+          "pro_note": "Targeted board cleaning, connector inspection, and protective coating."
+        },
+        "medium": {
+          "parts_min": 600,
+          "parts_max": 1800,
+          "labour_min": 1200,
+          "labour_max": 2200,
+          "diy_extra_min": 300,
+          "diy_extra_max": 600,
+          "diy_feasible": false,
+          "diy_note": "DIY scrubbing often misses hidden oxidation under SMD chips.",
+          "pro_note": "Full disassembly, ultrasonic PCB bath, and replacement of corroded resistors or connectors."
+        },
+        "high": {
+          "parts_min": 2500,
+          "parts_max": 7500,
+          "labour_min": 2000,
+          "labour_max": 4500,
+          "diy_extra_min": 400,
+          "diy_extra_max": 800,
+          "diy_feasible": false,
+          "diy_note": "Requires microscope board repair — DIY attempts risk shorting corroded power rails.",
+          "pro_note": "Ultrasonic cleaning, micro-soldering damaged traces/ICs, or keyboard/board replacement."
+        }
+      }
+    },
+    {
+      "id": "loose_cables",
+      "name": "Loose or Unseated Cables",
+      "icon": "🔌",
+      "severity": "low",
+      "description": "Partially detached ribbon flex cables, display connectors, Wi-Fi antenna leads, or SATA/power plugs causing intermittent or missing functionality.",
+      "common_causes": [
+        "Drops, impacts, or chassis vibration loosening friction latches",
+        "Incomplete seating or unlocked ZIF latches after a previous repair",
+        "Hinge movement pulling on display or webcam flex cables"
+      ],
+      "prevention_tip": "Confirm every connector clicks or locks cleanly into its ZIF latch during reassembly and route cables clear of hinges and screw posts.",
+      "cost_estimates": {
+        "low": {
+          "parts_min": 0,
+          "parts_max": 150,
+          "labour_min": 250,
+          "labour_max": 500,
+          "diy_extra_min": 0,
+          "diy_extra_max": 150,
+          "diy_feasible": true,
+          "diy_note": "Ideal for DIY — opening the panel and firmly reseating SATA, RAM, or ribbon connectors usually solves it.",
+          "pro_note": "Quick inspection and reseating of internal connectors with POST verification."
+        },
+        "medium": {
+          "parts_min": 350,
+          "parts_max": 1000,
+          "labour_min": 500,
+          "labour_max": 1000,
+          "diy_extra_min": 150,
+          "diy_extra_max": 300,
+          "diy_feasible": true,
+          "diy_note": "DIY-friendly if replacing a standard SATA, Wi-Fi antenna, or keyboard flex cable.",
+          "pro_note": "Replaces frayed ribbon/flex cable and secures routing clips."
+        },
+        "high": {
+          "parts_min": 900,
+          "parts_max": 2500,
+          "labour_min": 900,
+          "labour_max": 1800,
+          "diy_extra_min": 250,
+          "diy_extra_max": 500,
+          "diy_feasible": false,
+          "diy_note": "Broken motherboard ZIF latches or hinge-routed display cables can damage the panel if forced.",
+          "pro_note": "Replaces torn eDP/display flex cable or micro-solders a broken board connector latch."
+        }
+      }
+    },
+    {
+      "id": "physical_damage",
+      "name": "Physical Cracks & Impact Damage",
+      "icon": "💥",
+      "severity": "medium",
+      "description": "Cracked display panels, fractured plastic/metal housings, broken solder joints, or chipped SMD components from mechanical stress.",
+      "common_causes": [
+        "Dropping the device or closing a laptop lid on an object",
+        "Over-tightened chassis screws or improper prying during teardown",
+        "Twisting force applied to thin PCB assemblies"
+      ],
+      "prevention_tip": "Use padded protective sleeves in transit, never pry near glass or SMD parts with metal tools, and track screw lengths during disassembly.",
+      "cost_estimates": {
+        "low": {
+          "parts_min": 300,
+          "parts_max": 900,
+          "labour_min": 400,
+          "labour_max": 800,
+          "diy_extra_min": 150,
+          "diy_extra_max": 350,
+          "diy_feasible": true,
+          "diy_note": "Easy DIY for bottom-cover clips, rubber feet, or minor hinge screw reinforcement.",
+          "pro_note": "Secures loose standoffs/hinge mounts and replaces minor trim parts."
+        },
+        "medium": {
+          "parts_min": 1500,
+          "parts_max": 4000,
+          "labour_min": 800,
+          "labour_max": 1500,
+          "diy_extra_min": 250,
+          "diy_extra_max": 500,
+          "diy_feasible": true,
+          "diy_note": "Manageable DIY with model-specific teardown guides for keyboard decks or back panels.",
+          "pro_note": "Replaces damaged chassis shell, hinge assembly, or modular sub-board."
+        },
+        "high": {
+          "parts_min": 3500,
+          "parts_max": 14000,
+          "labour_min": 1000,
+          "labour_max": 2500,
+          "diy_extra_min": 300,
+          "diy_extra_max": 600,
+          "diy_feasible": false,
+          "diy_note": "High risk of tearing delicate display flex cables or cracking replacement OLED/LCD glass during DIY.",
+          "pro_note": "Full display assembly replacement, frame straightening, and post-repair calibration."
+        }
+      }
+    },
+    {
+      "id": "bent_pins",
+      "name": "Bent or Damaged Port & Socket Pins",
+      "icon": "📍",
+      "severity": "medium",
+      "description": "Deformed, pushed-back, or bridged contact pins inside USB-C, HDMI, charging ports, or motherboard CPU sockets.",
+      "common_causes": [
+        "Forcing cables in at an angle or tripping over plugged-in cords",
+        "Lint and pocket debris compacted inside charging ports",
+        "Dropping a processor or protective cover onto socket pins"
+      ],
+      "prevention_tip": "Inspect ports with a flashlight and clear packed lint gently with a wooden or plastic pick before forcing a tight cable.",
+      "cost_estimates": {
+        "low": {
+          "parts_min": 0,
+          "parts_max": 200,
+          "labour_min": 300,
+          "labour_max": 600,
+          "diy_extra_min": 100,
+          "diy_extra_max": 250,
+          "diy_feasible": true,
+          "diy_note": "DIY-safe for clearing compacted lint with a wooden pick or swapping a modular DC-in cable.",
+          "pro_note": "Deep port cleaning under magnification and continuity testing."
+        },
+        "medium": {
+          "parts_min": 500,
+          "parts_max": 1500,
+          "labour_min": 800,
+          "labour_max": 1600,
+          "diy_extra_min": 250,
+          "diy_extra_max": 500,
+          "diy_feasible": false,
+          "diy_note": "Soldered USB-C/HDMI ports require hot-air rework; DIY attempts often lift PCB pads.",
+          "pro_note": "Desolders damaged port, restores pads if needed, and solders a fresh OEM connector."
+        },
+        "high": {
+          "parts_min": 1500,
+          "parts_max": 5500,
+          "labour_min": 1500,
+          "labour_max": 3500,
+          "diy_extra_min": 400,
+          "diy_extra_max": 800,
+          "diy_feasible": false,
+          "diy_note": "Bent CPU socket pins or torn HDMI pads should only be handled under a stereo microscope.",
+          "pro_note": "Precision pin realignment/socket replacement or multi-pin board pad reconstruction."
+        }
+      }
+    },
+    {
+      "id": "dust_thermal",
+      "name": "Dust Clogging & Thermal Degradation",
+      "icon": "🌫️",
+      "severity": "low",
+      "description": "Thick dust mats blocking heatsink fins and fans, often paired with dried-out thermal paste that causes overheating and sudden shutdowns.",
+      "common_causes": [
+        "Using laptops on beds, carpets, or dusty desks",
+        "Years of fan operation without cleaning intake vents",
+        "Factory thermal paste drying and cracking over 2–4 years"
+      ],
+      "prevention_tip": "Use laptops on hard flat surfaces and clean vents every 6–12 months with short bursts of compressed air while holding fan blades still.",
+      "cost_estimates": {
+        "low": {
+          "parts_min": 0,
+          "parts_max": 250,
+          "labour_min": 300,
+          "labour_max": 600,
+          "diy_extra_min": 200,
+          "diy_extra_max": 350,
+          "diy_feasible": true,
+          "diy_note": "Very easy DIY using a compressed air duster and soft brush with the battery disconnected.",
+          "pro_note": "Internal dust blow-out and fan inspection."
+        },
+        "medium": {
+          "parts_min": 350,
+          "parts_max": 800,
+          "labour_min": 500,
+          "labour_max": 1000,
+          "diy_extra_min": 250,
+          "diy_extra_max": 450,
+          "diy_feasible": true,
+          "diy_note": "Great DIY maintenance — clean old paste with IPA and apply quality thermal paste (e.g., Noctua/Arctic).",
+          "pro_note": "Full heatsink cleanup, fresh thermal paste application, and stress-temperature test."
+        },
+        "high": {
+          "parts_min": 900,
+          "parts_max": 2400,
+          "labour_min": 700,
+          "labour_max": 1400,
+          "diy_extra_min": 300,
+          "diy_extra_max": 550,
+          "diy_feasible": true,
+          "diy_note": "DIY-possible if replacing a noisy/seized cooling fan module and VRM thermal pads.",
+          "pro_note": "Replaces failing cooling fan(s), refreshes thermal paste/pads, and verifies fan RPM curve."
+        }
+      }
+    },
+    {
+      "id": "blown_fuse_ic",
+      "name": "Blown Fuse or Damaged IC Chip",
+      "icon": "⚡",
+      "severity": "high",
+      "description": "Open SMD/glass fuses or cracked, pitted, or bubbled integrated circuits (charging ICs, audio ICs, power controllers) that cut off power rails.",
+      "common_causes": [
+        "Downstream short circuit tripping protective fuses",
+        "Electrostatic discharge (ESD) during unprotected handling",
+        "Faulty third-party fast chargers spiking voltage"
+      ],
+      "prevention_tip": "Always ground yourself with an ESD wrist strap and disconnect the battery before touching internal board components.",
+      "cost_estimates": {
+        "low": {
+          "parts_min": 100,
+          "parts_max": 300,
+          "labour_min": 400,
+          "labour_max": 800,
+          "diy_extra_min": 200,
+          "diy_extra_max": 400,
+          "diy_feasible": true,
+          "diy_note": "DIY-possible only for socketed glass/blade fuses on appliances after checking for downstream shorts.",
+          "pro_note": "Checks rail resistance, replaces blown protective fuse, and tests under load."
+        },
+        "medium": {
+          "parts_min": 400,
+          "parts_max": 1200,
+          "labour_min": 1000,
+          "labour_max": 2000,
+          "diy_extra_min": 350,
+          "diy_extra_max": 700,
+          "diy_feasible": false,
+          "diy_note": "Not recommended for DIY — SMD fuses and TVS diodes require fine-tip soldering and short diagnosis.",
+          "pro_note": "Identifies why the fuse blew, replaces SMD protection parts, and verifies rail voltages."
+        },
+        "high": {
+          "parts_min": 1500,
+          "parts_max": 4500,
+          "labour_min": 1800,
+          "labour_max": 4000,
+          "diy_extra_min": 500,
+          "diy_extra_max": 1000,
+          "diy_feasible": false,
+          "diy_note": "Requires BGA/QFN hot-air micro-soldering and donor ICs — definitely go to a repair specialist.",
+          "pro_note": "Replaces failed charging/power/audio IC under microscope and runs full diagnostic burn-in."
+        }
+      }
+    }
+  ]
+}
